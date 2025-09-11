@@ -1,0 +1,99 @@
+:root{ /*global değişkenleri tanımlıyoruz root ile böylece tek yerden yazı rengini ve istedigimizi değişiyoruz */
+                --brand:#7cd5e2;
+                --text:#2d0f1d; /*yazı rengi*/
+            }
+            body{
+                margin:0; /*tarayıcının varsayılan boşluklarını sil*/
+                font-family: Arial, sns-serif;/*yazı tipimiz*/
+            }
+
+            /*menü açıldığında body'e ekleniyor ve kaydırma engelleniyor*/
+            body.no-scroll{ overflow: hidden;}
+
+            /*3 sütun sol 48px  orta 1fr  sağ 48px*/
+            .topbar{
+                position:fixed; /*sayfanın en üstüne sabitlendi*/
+                top:0;
+                left:0;
+                right: 0;
+                height:64px; /*yükseklik*/
+                display: grid;
+                grid-template-columns: 48px 1fr 48px;
+                align-items:center;
+                background-color: var(--brand);
+                color:#fff;
+                padding: 0 8px;
+                z-index:1000;
+            }
+
+            /*sol buton*/
+            .icon-btn{
+                justify-self:start;
+                font-size: 22px;
+                background-color: var(--brand);/*renk üst bardan miras alındı*/
+                border: 0;
+                color: inherit;
+                cursor: pointer;
+            }
+
+            /*orta alan logo+başlık*/
+            .brand{
+                justify-content: center; /*ortala*/
+                display: inline-flex; /*logo+yazıyı yana hizaladık*/
+                align-items: center;
+                gap:8px; /*logo ile yazı arasına 8px boşluk koyduk*/
+            }
+
+            .brand-title{
+                font-weight: 800; /*kalın yazı*/
+                letter-spacing: .3px; /*harfler arası biraz boşluk*/
+                font-size: 18px; /*18px font boyutu*/
+            }
+
+            /*logo: src boşken görünmesin; src gelince otomatik görünsün*/
+            #logo{
+                width: 22px;
+                height: 22px;
+                object-fit: contain;
+                display: none; /*varsayılan gizli*/
+            }
+
+            #logo[src]{display: inline-block;} /*src atanırsa görünür*/
+
+            .drawer{
+                position:fixed;
+                inset:0;
+                z-index:999;
+                background:linear-gradient(180deg,#f8eef2,#f2dbe5);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transform: translateX(100%); 
+                transition: transform .28s ease;
+            }
+
+            .drawero.open{
+                transform: translateX(0);
+            }
+
+            .menu-list a{
+                text-decoration: none;
+                color: #2d0f1d;
+                font-weight: 800;
+                font-size: 20px;
+                padding: 10px 16px;
+                border-radius: 12px;
+            }
+            
+            .menu-list a.cta{
+                background:var(--brand);
+                color: #fff;
+                border-radius: 999px;
+                padding: 12px 18px;
+            }
+
+            /*içerik headerın altında kalsın*/
+            main{padding-top: 84px;}
+
+            /*panel menü butonuna basıldığında arka plan kaymasın diye bunu ekliyoruz*/
+            body.no-scroll{ overflow: hidden;}
