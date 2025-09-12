@@ -1,99 +1,124 @@
-:root{ /*global değişkenleri tanımlıyoruz root ile böylece tek yerden yazı rengini ve istedigimizi değişiyoruz */
-                --brand:#7cd5e2;
-                --text:#2d0f1d; /*yazı rengi*/
-            }
-            body{
-                margin:0; /*tarayıcının varsayılan boşluklarını sil*/
-                font-family: Arial, sns-serif;/*yazı tipimiz*/
-            }
+:root { /*global değişkenler*/
+  --brand: #7cd5e2;
+  --text: #2d0f1d; /*yazı rengi*/
+}
 
-            /*menü açıldığında body'e ekleniyor ve kaydırma engelleniyor*/
-            body.no-scroll{ overflow: hidden;}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif; /* yazı tipimiz */
+}
 
-            /*3 sütun sol 48px  orta 1fr  sağ 48px*/
-            .topbar{
-                position:fixed; /*sayfanın en üstüne sabitlendi*/
-                top:0;
-                left:0;
-                right: 0;
-                height:64px; /*yükseklik*/
-                display: grid;
-                grid-template-columns: 48px 1fr 48px;
-                align-items:center;
-                background-color: var(--brand);
-                color:#fff;
-                padding: 0 8px;
-                z-index:1000;
-            }
+/* menü açıldığında body'e ekleniyor ve kaydırma engelleniyor */
+body.no-scroll {
+  overflow: hidden;
+}
 
-            /*sol buton*/
-            .icon-btn{
-                justify-self:start;
-                font-size: 22px;
-                background-color: var(--brand);/*renk üst bardan miras alındı*/
-                border: 0;
-                color: inherit;
-                cursor: pointer;
-            }
+/* üst bar */
+.topbar {
+  position: sticky;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  background-color: var(--brand);
+  color: #fff;
+  padding: 8px 16px;
+  z-index: 1000;
+}
 
-            /*orta alan logo+başlık*/
-            .brand{
-                justify-content: center; /*ortala*/
-                display: inline-flex; /*logo+yazıyı yana hizaladık*/
-                align-items: center;
-                gap:8px; /*logo ile yazı arasına 8px boşluk koyduk*/
-            }
+/* sol buton */
+.icon-btn {
+  justify-self: start;
+  font-size: 22px;
+  background-color: var(--brand);
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+}
 
-            .brand-title{
-                font-weight: 800; /*kalın yazı*/
-                letter-spacing: .3px; /*harfler arası biraz boşluk*/
-                font-size: 18px; /*18px font boyutu*/
-            }
+/* orta alan logo */
+.brand {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 
-            /*logo: src boşken görünmesin; src gelince otomatik görünsün*/
-            #logo{
-                width: 22px;
-                height: 22px;
-                object-fit: contain;
-                display: none; /*varsayılan gizli*/
-            }
+#logo {
+  height: 100px;       /* 🔥 logoyu büyütmek için height ayarı */
+  width: auto;         /* 🔥 en-boy oranı bozulmasın */
+  object-fit: contain;
+  display: none;       /* başlangıçta gizli */
+  padding: 4px 8px;
+}
 
-            #logo[src]{display: inline-block;} /*src atanırsa görünür*/
+/* src atanırsa logo görünür */
+#logo[src] {
+  display: inline-block;
+}
 
-            .drawer{
-                position:fixed;
-                inset:0;
-                z-index:999;
-                background:linear-gradient(180deg,#f8eef2,#f2dbe5);
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                transform: translateX(100%); 
-                transition: transform .28s ease;
-            }
+/* menü paneli */
+.drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: var(--brand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateX(100%);
+  transition: transform .28s ease;
+}
 
-            .drawero.open{
-                transform: translateX(0);
-            }
+.drawer.open {
+  transform: translateX(0);
+}
 
-            .menu-list a{
-                text-decoration: none;
-                color: #2d0f1d;
-                font-weight: 800;
-                font-size: 20px;
-                padding: 10px 16px;
-                border-radius: 12px;
-            }
-            
-            .menu-list a.cta{
-                background:var(--brand);
-                color: #fff;
-                border-radius: 999px;
-                padding: 12px 18px;
-            }
+/* menü linkleri */
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
+}
 
-            /*içerik headerın altında kalsın*/
-            main{padding-top: 84px;}
+.menu-list a {
+  font-family: 'Poppins', sans-serif;
+  display: block;
+  text-decoration: none;
+  color: #ffffff;
+  font-weight: 300;
+  font-size: 16px;
+  padding: 10px 16px;
+  letter-spacing: .4px;
+}
 
-            /*panel menü butonuna basıldığında arka plan kaymasın diye bunu ekliyoruz*/
-            body.no-scroll{ overflow: hidden;}
+.menu-list a:active {
+  transform: scale(.98);
+}
+
+.menu-list a.cta {
+  background: #ffffff;
+  color: #2d0f1d;
+  border-radius: 999px;
+  padding: 12px 20px;
+  box-shadow: 0 10px 18px rgba(225,182,201,.35);
+}
+
+/* liste işaretlerini sıfırlama */
+ul li {
+  margin: 0;
+  padding: 0;
+}
+.menu-list, .menu-list li {
+  list-style: none !important;
+}
+
+/* içerik header'ın altında kalsın */
+main {
+  padding-top: 84px;
+}

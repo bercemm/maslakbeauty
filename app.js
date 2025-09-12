@@ -1,8 +1,11 @@
+
 //önce sayfadaki elemanları (değişkenleri) bulacağız
 //HTML'de id'ler tanımladık <button id="menuBtn"> ve <nav id="mobileMenu">
 
 const btn=document.getElementById('menuBtn'); // ☰ butonu
 const panel = document.getElementById('mobileMenu'); //tam ekran menü paneli
+
+
 
 //panel içindeki tüm <a> linklerini bulalım simdi (tıklayınca kapatmak için)
  const links=panel ? panel.querySelectorAll('a'):[];
